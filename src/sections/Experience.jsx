@@ -22,7 +22,10 @@ export default function Experience() {
           {experiences.map((exp) => (
             <li key={exp.role + exp.company} className="relative md:grid md:grid-cols-4 md:gap-0">
               <div className="md:col-span-1 md:pr-8 pb-4 md:pt-6">
-                <p className="text-sm text-zinc-300 tabular-nums">{exp.duration}</p>
+                <p className="text-sm text-zinc-300 tabular-nums">
+                  {exp.duration}
+                  {exp.current && <span className="sr-only"> (current role)</span>}
+                </p>
                 <p className="text-sm text-zinc-500 mt-0.5">{exp.location}</p>
               </div>
               <motion.span
