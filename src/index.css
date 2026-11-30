@@ -18,6 +18,8 @@ html {
   scroll-behavior: smooth;
   background-color: #000;
   color-scheme: dark;
+  /* Keep the layout still when the modal hides the page scrollbar. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -27,6 +29,9 @@ body {
   overflow-x: clip;
   margin: 0;
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 section[id] { scroll-margin-top: 4.5rem; }
 
