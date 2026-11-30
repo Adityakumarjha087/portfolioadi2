@@ -9,6 +9,9 @@
   --color-dark-border: #1a1a1a;
   --color-dark-text-primary: #ffffff;
   --color-dark-text-secondary: #a1a1aa;
+
+  /* The stock zinc-500 is 4.4:1 on black, just under AA for small text. */
+  --color-zinc-500: #81818b;
 }
 
 html {
@@ -87,7 +90,7 @@ section[id] { scroll-margin-top: 4.5rem; }
   color: #fff;
   transition: border-color 0.2s, background-color 0.2s;
 }
-.field::placeholder { color: #71717a; }
+.field::placeholder { color: #81818b; }
 .field:hover { border-color: #3f3f46; }
 .field:focus { border-color: #fff; background: #0c0c0d; outline: none; }
 .field[aria-invalid="true"] { border-color: #f87171; }
