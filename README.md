@@ -1,16 +1,30 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio site built with React 19, Vite, Tailwind CSS 4, Framer Motion and a small react-three-fiber hero scene.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm ci
+npm run dev       # start the dev server with hot reload
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+npm run lint      # run oxlint
+```
 
-## React Compiler
+## Project structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/sections/` one component per page section (hero, about, experience, projects, skills, achievements, resume, contact).
+- `src/components/` shared pieces such as the navbar, project cards and modal, contact form and the 3D scene.
+- `src/data/` the content shown on the site: profile and navigation, experience, projects, skills and achievements. Edit these files to change the text.
+- `src/index.css` Tailwind theme tokens and the shared component styles (buttons, cards, marquee).
+- `public/` static assets: favicon, avatar, social preview image and project cover images.
+- `vercel.json` redirects for the resume download links.
 
-## Expanding the Oxlint configuration
+## Accessibility and motion
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The site respects `prefers-reduced-motion`: the intro screen is skipped, animations are switched off and the skills marquee becomes a static grid. Interactive pieces (mobile menu, project dialog, contact form) manage keyboard focus.
+
+## Deployment
+
+The site is hosted on Vercel (see `vercel.json`). The build command is `npm run build` and the output directory is `dist/`.
