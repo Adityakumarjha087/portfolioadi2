@@ -57,6 +57,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
+        aria-describedby="modal-description"
         className="group relative w-full max-w-3xl max-h-[92svh] bg-dark-surface border border-zinc-800 rounded-t-3xl sm:rounded-3xl overflow-y-auto no-scrollbar overscroll-contain"
         initial={{ opacity: 0, y: 60, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -78,9 +79,9 @@ export default function ProjectModal({ project, onClose }) {
           <div>
             <p className="text-sm text-zinc-400">{project.kind}</p>
             <h2 id="modal-title" className="font-display font-bold text-2xl md:text-4xl text-white leading-tight mt-2">{project.title}</h2>
-            <p className="text-dark-text-secondary leading-relaxed mt-4">{project.description}</p>
+            <p id="modal-description" className="text-dark-text-secondary leading-relaxed mt-4">{project.description}</p>
           </div>
-          <ul className="flex flex-col gap-3">
+          <ul aria-label="Highlights" className="flex flex-col gap-3">
             {project.features.map((f) => (
               <li key={f} className="flex gap-3 text-sm md:text-base text-zinc-300 leading-relaxed">
                 <Check className="w-4 h-4 mt-1 text-zinc-500 shrink-0" aria-hidden="true" />
@@ -88,7 +89,7 @@ export default function ProjectModal({ project, onClose }) {
               </li>
             ))}
           </ul>
-          <ul className="flex flex-wrap gap-2">
+          <ul aria-label="Technologies" className="flex flex-wrap gap-2">
             {project.technologies.map((t) => (
               <li key={t} className="px-3 py-1 rounded-full text-sm border border-zinc-800 text-zinc-300">{t}</li>
             ))}
