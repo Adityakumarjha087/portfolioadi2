@@ -1,14 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { X, Check } from "lucide-react";
 import ProjectCover from "./ProjectCover";
 import ProjectLinks from "./ProjectLinks";
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose: close }) {
   const modalRef = useRef(null);
 
-  // Close on Escape and lock page scroll while open
+  // Make the page interactive again before closing, so the parent can return
+  // focus to the control that opened the dialog while the exit animation plays.
+  const onClose = useCallback(() => {
+    document.getElementById("root")?.removeAttribute("inert");
+    close();
+  }, [close]);
+
+  // Close on Escape, lock page scroll and silence the page behind while open
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -16,9 +23,14 @@ export default function ProjectModal({ project, onClose }) {
     window.addEventListener("keydown", handleKeyDown);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // The dialog is portalled to <body>, so the page behind it can be made
+    // inert: screen reader browse mode and tab order then stay inside the dialog.
+    const root = document.getElementById("root");
+    root?.setAttribute("inert", "");
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      root?.removeAttribute("inert");
     };
   }, [onClose]);
 
