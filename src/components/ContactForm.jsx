@@ -9,6 +9,33 @@ const ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
 const TOPICS = ["Full-time role", "Freelance project", "Collaboration", "Just saying hi"];
 const MESSAGE_MAX = 1500;
 const EMPTY = { name: "", email: "", topic: TOPICS[0], message: "" };
+const DRAFT_KEY = "contact-draft";
+
+// Keep an unsent message across an accidental reload or navigation.
+function loadDraft() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+    if (!saved || typeof saved !== "object") return EMPTY;
+    const text = (k, max) => (typeof saved[k] === "string" ? saved[k].slice(0, max) : "");
+    return {
+      name: text("name", 100),
+      email: text("email", 200),
+      topic: TOPICS.includes(saved.topic) ? saved.topic : TOPICS[0],
+      message: text("message", MESSAGE_MAX),
+    };
+  } catch {
+    return EMPTY;
+  }
+}
+
+function saveDraft(values) {
+  try {
+    if (values.name || values.email || values.message) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(values));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Storage unavailable; the draft just is not kept.
+  }
+}
 
 function validate(v) {
   const errors = {};
@@ -98,7 +125,7 @@ function DraftOptions({ values }) {
 }
 
 export default function ContactForm() {
-  const [values, setValues] = useState(EMPTY);
+  const [values, setValues] = useState(loadDraft);
   const [errors, setErrors] = useState({});
   // idle | sending | sent | error
   const [status, setStatus] = useState("idle");
@@ -112,7 +139,11 @@ export default function ContactForm() {
   }, [status]);
 
   const set = (key) => (e) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }));
+    setValues((v) => {
+      const next = { ...v, [key]: e.target.value };
+      saveDraft(next);
+      return next;
+    });
     if (errors[key]) setErrors((x) => ({ ...x, [key]: undefined }));
   };
 
@@ -132,6 +163,7 @@ export default function ContactForm() {
     setStatus("sending");
     try {
       await deliver(values);
+      saveDraft(EMPTY);
       setStatus("sent");
     } catch {
       setStatus("error");
