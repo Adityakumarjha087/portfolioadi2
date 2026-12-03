@@ -14,16 +14,16 @@ export default function CustomCursor() {
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
 
+  // Track whether the device supports hover (typically desktop).
   useEffect(() => {
-    // Check if device supports hover (typically desktop)
     const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const handleMediaChange = (e) => {
-      setIsMobile(!e.matches);
-    };
-
+    const handleMediaChange = (e) => setIsMobile(!e.matches);
     setIsMobile(!mediaQuery.matches);
     mediaQuery.addEventListener("change", handleMediaChange);
+    return () => mediaQuery.removeEventListener("change", handleMediaChange);
+  }, []);
 
+  useEffect(() => {
     if (isMobile) return;
 
     const moveMouse = (e) => {
@@ -53,7 +53,6 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("mouseover", onMouseOver);
-      mediaQuery.removeEventListener("change", handleMediaChange);
     };
   }, [isMobile, cursorX, cursorY]);
 
