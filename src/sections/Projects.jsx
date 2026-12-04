@@ -22,6 +22,7 @@ export default function Projects() {
   const [active, setActive] = useState(null);
   const triggerRef = useRef(null);
   const searchRef = useRef(null);
+  const gridRef = useRef(null);
 
   const open = (project) => {
     triggerRef.current = document.activeElement;
@@ -125,7 +126,7 @@ export default function Projects() {
             : `${shown.length} projects shown`}
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 scroll-mt-24">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((project) => (
               <motion.div
@@ -161,7 +162,11 @@ export default function Projects() {
 
         {!filtering && matches.length > PAGE && (
           <div className="mt-10 flex justify-center">
-            <button type="button" aria-expanded={expanded} onClick={() => setExpanded((v) => !v)} className="btn btn-ghost">
+            <button type="button" aria-expanded={expanded} onClick={() => {
+                // Collapsing a long list would leave the reader far below the grid.
+                if (expanded) gridRef.current?.scrollIntoView({ block: "start" });
+                setExpanded((v) => !v);
+              }} className="btn btn-ghost">
               {expanded ? "Show fewer" : `Show all ${matches.length}`}
             </button>
           </div>
