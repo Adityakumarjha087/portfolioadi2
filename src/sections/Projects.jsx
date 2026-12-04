@@ -68,6 +68,7 @@ export default function Projects() {
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
             <Github className="w-4 h-4" />
             All repositories
+            <span className="sr-only"> (opens in a new tab)</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </Reveal>
